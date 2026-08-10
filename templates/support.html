@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block title %}Support | Pregnancy and Postpartum Support{% endblock %}
+{% block content %}
+  <main>
+    <section class="support-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="badge badge-soft">Flagship feature</span>
+          <h1>Chat with a healthcare professional</h1>
+          <p class="section-copy">Maternix makes expert support available in a way that feels safe, clear, and approachable.</p>
+        </div>
+        <div class="cards-grid support-grid">
+          <article class="card support-card">
+            <h2>Chat with a licensed nurse</h2>
+            <p>Send a message and receive expert pregnancy or postpartum support from a qualified clinician.</p>
+          </article>
+          <article class="card support-card">
+            <h3>Phone consultation</h3>
+            <p>Book a live phone session with a registered midwife or nurse for personalized guidance.</p>
+          </article>
+          <article class="card support-card">
+            <h3>Care plan review</h3>
+            <p>Get help understanding lab results, medication plans, and next steps for your pregnancy health.</p>
+          </article>
+        </div>
+        <div class="alert alert-warning">Our team will respond within approximately 10 minutes during service hours. If you have severe bleeding, difficulty breathing, seizures, or other emergency symptoms, please seek immediate emergency medical care.</div>
+
+        <form class="support-form" method="get" action="support-action.html">
+          <div class="support-field">
+            <label for="supportName">Full name</label>
+            <input id="supportName" name="name" type="text" required placeholder="Enter your full name">
+          </div>
+          <div class="support-field">
+            <label for="supportEmail">Email address</label>
+            <input id="supportEmail" name="email" type="email" required placeholder="Enter your email address">
+          </div>
+          <div class="support-field">
+            <label for="supportPhone">Phone number</label>
+            <input id="supportPhone" name="phone" type="tel" placeholder="Optional phone number">
+          </div>
+          <div class="support-field">
+            <label for="supportReason">Type of support</label>
+            <select id="supportReason" name="reason" required>
+              <option value="">Choose one</option>
+              <option value="Chat with a nurse">Chat with a nurse</option>
+              <option value="Phone consultation">Phone consultation</option>
+              <option value="Care plan review">Care plan review</option>
+              <option value="Other question">Other question</option>
+            </select>
+          </div>
+          <div class="support-field">
+            <label for="supportMessage">Tell us how we can help</label>
+            <textarea id="supportMessage" name="message" required placeholder="Share the details of your request"></textarea>
+          </div>
+          <p class="support-form-note">Required information will be shown on the next page when you submit.</p>
+          <button class="btn btn-primary" type="submit">Review support request</button>
+        </form>
+      </div>
+    </section>
+    {% endblock %}
+  </main>
+</body>
+</html>

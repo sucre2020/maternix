@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}FAQs | Pregnancy and Postpartum Support{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="faqs-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <h1>Frequently asked questions</h1>
+          <p class="section-copy">Search by topic and quickly find the guidance you need.</p>
+        </div>
+        <div class="faq-controls">
+          <input id="faqSearch" class="search-input" type="search" placeholder="Search questions or topics" aria-label="Search FAQs">
+          <div class="category-buttons faq-category-buttons">
+            <button class="category-button active" data-category="All">All</button>
+            <button class="category-button" data-category="Pregnancy">Pregnancy</button>
+            <button class="category-button" data-category="Nutrition">Nutrition</button>
+            <button class="category-button" data-category="Labor">Labor</button>
+            <button class="category-button" data-category="Breastfeeding">Breastfeeding</button>
+            <button class="category-button" data-category="Mental Health">Mental Health</button>
+            <button class="category-button" data-category="Healthcare">Healthcare</button>
+          </div>
+        </div>
+        <div class="cards-grid faq-grid">
+          <article class="card faq-card" data-category="Pregnancy" data-search="What are the first signs of pregnancy? Learn the earliest symptoms many expectant mothers notice.">
+            <p class="tag">Pregnancy</p>
+            <h2>What are the first signs of pregnancy?</h2>
+            <p class="text-muted">Learn the earliest symptoms many expectant mothers notice.</p>
+          </article>
+          <article class="card faq-card" data-category="Nutrition" data-search="How can I eat well in the first trimester? See gentle meal ideas and key nutrients for early pregnancy.">
+            <p class="tag">Nutrition</p>
+            <h3>How can I eat well in the first trimester?</h3>
+            <p class="text-muted">See gentle meal ideas and key nutrients for early pregnancy.</p>
+          </article>
+          <article class="card faq-card" data-category="Labor" data-search="When should I go to the hospital? Know the common early labor signs and when to contact your care provider.">
+            <p class="tag">Labor</p>
+            <h3>When should I go to the hospital?</h3>
+            <p class="text-muted">Know the common early labor signs and when to contact your care provider.</p>
+          </article>
+          <article class="card faq-card" data-category="Breastfeeding" data-search="How do I start breastfeeding successfully? Get positioning and latch tips for the first feed.">
+            <p class="tag">Breastfeeding</p>
+            <h3>How do I start breastfeeding successfully?</h3>
+            <p class="text-muted">Get positioning and latch tips for the first feed.</p>
+          </article>
+          <article class="card faq-card" data-category="Mental Health" data-search="How can I manage stress during pregnancy? Discover self-care practices that support emotional balance.">
+            <p class="tag">Mental Health</p>
+            <h3>How can I manage stress during pregnancy?</h3>
+            <p class="text-muted">Discover self-care practices that support emotional balance.</p>
+          </article>
+          <article class="card faq-card" data-category="Healthcare" data-search="What should I expect at my antenatal visits? Learn the key checks and tests performed at each appointment.">
+            <p class="tag">Healthcare</p>
+            <h3>What should I expect at my antenatal visits?</h3>
+            <p class="text-muted">Learn the key checks and tests performed at each appointment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    {% endblock %}
+  </main>
+</body>
+</html>

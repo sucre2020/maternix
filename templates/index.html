@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+{% block title %}Maternix | Pregnancy and Postpartum Support{% endblock %}
+{% block content %}
+<main>
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-soft">Trusted pregnancy support</span>
+          <h1>Pregnant? Let Maternix guide you every step of the way.</h1>
+          <p class="hero-copy">Maternix combines smart digital tools with access to licensed nurses and midwives to help you feel confident through pregnancy, birth, postpartum recovery, and your baby’s early years.</p>
+          <div class="hero-features">
+            <p>🤰 Personalized pregnancy journey tracking</p>
+            <p>🌱 Trying-to-conceive guidance and educational resources</p>
+            <p>📅 Antenatal appointment scheduling and reminders</p>
+            <p>💊 Medication and prenatal vitamin reminders</p>
+            <p>👶 Week-by-week baby development updates</p>
+            <p>❤️ Personalized health tips based on your pregnancy stage</p>
+            <p>🥗 Nutrition and healthy lifestyle guidance</p>
+            <p>🏃 Safe pregnancy exercise recommendations</p>
+            <p>📝 Daily health journal (symptoms, mood, sleep, hydration, weight, and notes)</p>
+            <p>👣 Baby kick counter and movement tracker</p>
+            <p>⏱️ Contraction timer for labour preparation</p>
+            <p>🎒 Hospital bag and delivery preparation checklist</p>
+            <p>🚨 Education on pregnancy warning signs and when to seek urgent medical care</p>
+            <p>🤱 Breastfeeding education and support resources</p>
+            <p>🩺 Postpartum recovery guidance</p>
+            <p>💉 Baby vaccination schedule and reminders</p>
+            <p>📈 Baby growth and developmental milestone tracking</p>
+            <p>💬 Direct WhatsApp support from licensed healthcare professionals during service hours</p>
+            <p>📞 Phone consultations with licensed healthcare professionals</p>
+            <p>🔔 Smart reminders for appointments, medications, and important milestones</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#library">Browse Articles</a>
+            <a class="btn btn-secondary btn-lg" href="support.html">Contact Support</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <h2>What brings you to Maternix today?</h2>
+            <div class="hero-image-wrapper">
+              <img class="hero-image" src="{{ url_for('static', filename='images/hero-1.webp') }}" alt="Maternix hero image">
+            </div>
+            <div class="hero-options">
+              <div class="option-card">
+                <h3>I’m Pregnant</h3>
+                <p>Receive week-by-week guidance, reminders, and support from a trusted clinical team.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’m Trying to Conceive</h3>
+                <p>Explore fertility tips, lifestyle guidance, and how to prepare for the next step.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’ve Just Had My Baby</h3>
+                <p>Get postpartum support, recovery check-ins, and newborn care advice.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’m Supporting My Partner</h3>
+                <p>Access practical tools and reassurance for your partner’s pregnancy or recovery journey.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="badge badge-soft">Pregnancy Library</span>
+          <h3>Explore trusted pregnancy and maternal health resources</h3>
+          <p class="section-copy">Search articles by title, category, stage, or keyword. Read summaries in the modal and save favorites for later.</p>
+        </div>
+
+        <div class="library-controls">
+          <input id="articleSearch" class="search-input" type="search" placeholder="Search articles by title, category, or stage" aria-label="Search articles">
+          <div id="categoryButtons" class="category-buttons"></div>
+        </div>
+
+        <div id="libraryGrid" class="cards-grid"></div>
+      </div>
+
+      <div class="modal-overlay" id="articleModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="articleModalLabel">
+          <div class="modal-content">
+            <div class="modal-header">
+              <div>
+                <p class="modal-tag" id="articleModalCategory"></p>
+               <h3 id="articleModalLabel">Article Title</h3>
+                <div class="modal-meta" id="articleMeta"></div>
+              </div>
+              <button class="btn-close" id="modalCloseButton" aria-label="Close modal"></button>
+            </div>
+            <div class="modal-body">
+              <p class="text-muted" id="articleModalSummary"></p>
+              <div id="articleModalContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-card">
+        <h3>Your care should feel clear, warm, and supported.</h3>
+        <p class="section-copy">Maternix uses AI as an assistant, while licensed healthcare professionals provide the personalized advice that matters most.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('static', filename='support.html') }}">Start Your Journey</a>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-card">
+        <h3>Your care should feel clear, warm, and supported.</h3>
+        <p class="section-copy">Maternix uses AI as an assistant, while licensed healthcare professionals provide the personalized advice that matters most.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('static', filename='support.html') }}">Start Your Journey</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}
