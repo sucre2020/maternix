@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Payment Failed | Maternix | Pregnancy and Postpartum Support
+{% endblock %}
+
+{% block content %}
+<section>
+    <div>
+        <div>
+
+            <div>
+                <div>
+
+                    <div>
+                        <i class=""></i>
+                    </div>
+
+                    <h2>
+                        Payment Failed
+                    </h2>
+
+                    <p>
+                        Unfortunately, we could not confirm your payment.
+                        This may have happened because the payment was cancelled,
+                        interrupted, or was not successfully completed.
+                    </p>
+
+                    <div>
+                        <h5>Possible Reasons</h5>
+
+                        <ul>
+                            <li>You cancelled the payment.</li>
+                            <li>Your internet connection was interrupted.</li>
+                            <li>Your bank declined the transaction.</li>
+                            <li>The payment session expired.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+
+                       <p>
+                        We couldn't complete payment for your
+                        <strong>{{ session.plans.plan_type }}</strong>
+                        plan(s). Please try again.
+                        </p>
+
+                        <a href="{{ url_for('index.index') }}">
+                            Return to Home
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}   

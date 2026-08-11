@@ -1,4 +1,4 @@
-from flask import Flask, Blueprint, render_template
+from flask import Blueprint, render_template
 
 faqs_bp = Blueprint("faqs", __name__)
 

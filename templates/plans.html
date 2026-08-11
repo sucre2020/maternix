@@ -8,44 +8,70 @@
           <h1>Support that fits your journey</h1>
           <p class="section-copy">Every subscription gives you full access to Maternix's services. Choose the duration that best fits your journey, whether you need support for a week or ongoing guidance for several weeks.</p>
         </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <div class="cards-grid plans-grid">
+          {% for plan in plans %}
           <article class="card plan-card">
-            <span class="badge badge-accent">Starter</span>
-            <h2>Weekly plan</h2>
-            <p class="plan-price">Free</p>
+            <span class="badge badge-accent">{{ plan.badge }}</span>
+            <h2>{{ plan.name }} Plan</h2>
+            <p class="plan-price">{{ plan.price }}</p>
+            
             <ul class="plan-features">
-              <li>Expert chat support</li>
-              <li>Weekly pregnancy tips</li>
-              <li>Resource library access</li>
+              {% for feature in plan.features %}
+              <li>{{ feature }}</li>
+              {% endfor %}
             </ul>
-            <a class="btn btn-outline-primary" href="support.html">Choose plan</a>
+
+            <form method="POST" class="plan-form">
+              <!-- Hidden input for plan_type -->
+              <input type="hidden" name="plan_type" value="{{ plan.name }}">
+              
+              <div class="form-group">
+                <label for="quantity-{{ loop.index }}">Quantity</label>
+                <input type="number" id="quantity-{{ loop.index }}" name="quantity" min="1" value="1" required class="form-control">
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName-{{ loop.index }}">First Name</label>
+                  <input type="text" id="firstName-{{ loop.index }}" name="firstName" required class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName-{{ loop.index }}">Last Name</label>
+                  <input type="text" id="lastName-{{ loop.index }}" name="lastName" required class="form-control">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email-{{ loop.index }}">Email</label>
+                <input type="email" id="email-{{ loop.index }}" name="email" required class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="phone-{{ loop.index }}">Phone Number</label>
+                <input type="tel" id="phone-{{ loop.index }}" name="phone" class="form-control">
+              </div>
+
+              <button type="submit" class="btn {% if loop.index == 2 %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                Choose {{ plan.name }}
+              </button>
+            </form>
           </article>
-          <article class="card plan-card">
-            <span class="badge badge-accent">Best Value</span>
-            <h3>Monthly plan</h3>
-            <p class="plan-price">Free</p>
-            <ul class="plan-features">
-              <li>Unlimited support messages</li>
-              <li>Live phone consultation</li>
-              <li>Personalized care guidance</li>
-            </ul>
-            <a class="btn btn-primary" href="support.html">Choose plan</a>
-          </article>
-          <article class="card plan-card">
-            <span class="badge badge-accent">Premium</span>
-            <h3>Ongoing support</h3>
-            <p class="plan-price">Free</p>
-            <ul class="plan-features">
-              <li>Dedicated care coach</li>
-              <li>Priority response</li>
-              <li>Wellness planning</li>
-            </ul>
-            <a class="btn btn-outline-primary" href="support.html">Choose plan</a>
-          </article>
+          {% endfor %}
         </div>
       </div>
     </section>
-    {% endblock %}
   </main>
-</body>
-</html>
+{% endblock %}   

@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Payment Successful | Maternix | Pregnancy and Postpartum Support
+{% endblock %}
+
+{% block content %}
+
+<section>
+
+    <div>
+
+        <div>
+
+            <div>
+
+                <div>
+
+                    <div>
+
+                        <div>
+                            <iclass=""></i>
+                        </div>
+
+                        <h1>
+                            Payment Successful!
+                        </h1>
+
+                        <p>
+                            Thank you for purchasing your plan for
+                            <strong>Maternix.</strong>
+                        </p>
+
+                    </div>
+
+                    <hr>
+
+                    <h4>
+                        Plan Details
+                    </h4>
+
+                    <table>
+
+                        <tbody>
+
+                            <tr>
+                                <th>Plan Number</th>
+                                <td>{{ plan_number }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Reference</th>
+                                <td>{{ payment.reference }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Name</th>
+                                <td>
+                                    {{ payment.metadata.firstName }}
+                                    {{ payment.metadata.lastName }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ payment.customer.email }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Plan Type</th>
+                                <td>{{ payment.metadata.plan_type }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Quantity</th>
+                                <td>{{ payment.metadata.quantity }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Amount Paid</th>
+                                <td>
+                                    ₦{{ "{:,.2f}".format(payment.amount / 100) }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    <span>
+                                        {{ payment.status|capitalize }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div>
+
+                        <h5>
+                            What's Next?
+                        </h5>
+
+                        <ul>
+
+                            <li>Your plan has been successfully reserved.</li>
+
+                            <li>
+                                Please keep your plan number safe.
+                            </li>
+
+                            <li>
+                                Present your plan number to the Maternix team during your appointment.
+                            </li>
+
+                            <li>
+                                A confirmation email will be sent to your registered email address.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div>
+
+                        <a href="{{ url_for('plans.plans') }}">
+                            Buy Another Plan
+                        </a>
+
+                        <a href="{{ url_for('index.index') }}">
+                            Return Home
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}   
