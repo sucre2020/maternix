@@ -5,44 +5,26 @@ Payment Successful | Maternix | Pregnancy and Postpartum Support
 {% endblock %}
 
 {% block content %}
+<section class="payment-success-page">
+    <div class="container">
+        <div class="success-card">
+            <div class="success-header">
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <h1>Payment Successful!</h1>
+                <p>
+                    Thank you for purchasing your plan for
+                    <strong>Maternix.</strong>
+                </p>
+            </div>
 
-<section>
+            <div class="success-divider"></div>
 
-    <div>
+            <div class="success-body">
+                <div class="details-panel">
+                    <h4>Plan Details</h4>
 
-        <div>
-
-            <div>
-
-                <div>
-
-                    <div>
-
-                        <div>
-                            <iclass=""></i>
-                        </div>
-
-                        <h1>
-                            Payment Successful!
-                        </h1>
-
-                        <p>
-                            Thank you for purchasing your plan for
-                            <strong>Maternix.</strong>
-                        </p>
-
-                    </div>
-
-                    <hr>
-
-                    <h4>
-                        Plan Details
-                    </h4>
-
-                    <table>
-
+                    <table class="success-table">
                         <tbody>
-
                             <tr>
                                 <th>Plan Number</th>
                                 <td>{{ plan_number }}</td>
@@ -78,70 +60,47 @@ Payment Successful | Maternix | Pregnancy and Postpartum Support
 
                             <tr>
                                 <th>Amount Paid</th>
-                                <td>
-                                    ₦{{ "{:,.2f}".format(payment.amount / 100) }}
-                                </td>
+                                <td>₦{{ "{:,.2f}".format(payment.amount / 100) }}</td>
                             </tr>
 
                             <tr>
                                 <th>Status</th>
                                 <td>
-                                    <span>
+                                    <span class="status-pill">
                                         {{ payment.status|capitalize }}
                                     </span>
                                 </td>
                             </tr>
-
                         </tbody>
-
                     </table>
-
-                    <div>
-
-                        <h5>
-                            What's Next?
-                        </h5>
-
-                        <ul>
-
-                            <li>Your plan has been successfully reserved.</li>
-
-                            <li>
-                                Please keep your plan number safe.
-                            </li>
-
-                            <li>
-                                Present your plan number to the Maternix team during your appointment.
-                            </li>
-
-                            <li>
-                                A confirmation email will be sent to your registered email address.
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <div>
-
-                        <a href="{{ url_for('plans.plans') }}">
-                            Buy Another Plan
-                        </a>
-
-                        <a href="{{ url_for('index.index') }}">
-                            Return Home
-                        </a>
-
-                    </div>
-
                 </div>
 
+                <aside class="next-steps">
+                    <h5>What's Next?</h5>
+
+                    <ul>
+                        <li>Your plan has been successfully reserved.</li>
+                        <li>Please keep your plan number safe.</li>
+                        <li>Present your plan number to the Maternix team during your appointment.</li>
+                        <li>A confirmation email will be sent to your registered email address.</li>
+                    </ul>
+                </aside>
             </div>
 
+            <div class="success-actions">
+                <a class="btn btn-primary" href="{{ url_for('plans.plans') }}">
+                    Buy Another Plan
+                </a>
+
+                <a class="btn btn-secondary" href="{{ url_for('index.index') }}">
+                    Chat with a Healthcare Professional
+                </a>
+
+                <a class="btn btn-secondary" href="{{ url_for('index.index') }}">
+                    Return Home
+                </a>
+            </div>
         </div>
-
     </div>
-
 </section>
-
-{% endblock %}   
+{% endblock %}

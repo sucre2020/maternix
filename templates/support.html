@@ -1,71 +1,395 @@
 {% extends "layout.html" %}
-{% block title %}Support | Pregnancy and Postpartum Support{% endblock %}
-{% block content %}
-  <main>
-    <section class="support-section">
-      <div class="container">
-        <div class="section-heading text-center">
-          <span class="badge badge-soft">Flagship feature</span>
-          <h1>Chat with a healthcare professional</h1>
-          <p class="section-copy">Maternix makes expert support available in a way that feels safe, clear, and approachable.</p>
-        </div>
-        <div class="cards-grid support-grid">
-          <article class="card support-card">
-            <h2>Chat with a licensed nurse</h2>
-            <p>Send a message and receive expert pregnancy or postpartum support from a qualified clinician.</p>
-          </article>
-          <article class="card support-card">
-            <h3>Phone consultation</h3>
-            <p>Book a live phone session with a registered midwife or nurse for personalized guidance.</p>
-          </article>
-          <article class="card support-card">
-            <h3>Care plan review</h3>
-            <p>Get help understanding lab results, medication plans, and next steps for your pregnancy health.</p>
-          </article>
-        </div>
-        <div class="alert alert-warning">Our team will respond within approximately 10 minutes during service hours. If you have severe bleeding, difficulty breathing, seizures, or other emergency symptoms, please seek immediate emergency medical care.</div>
 
-        <div>
-          <h2>For Any Other Inquiries</h2>
-          <p>Fill out the form below to request additional information or assistance.</p>
-          <p class="alert alert-warning">Please provide as much detail as possible so we can assist you effectively.</p>
+{% block title %}
+    Support | Pregnancy and Postpartum Support
+{% endblock %}
+
+
+{% block content %}
+
+<main>
+
+    <section class="support-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="badge badge-soft">
+                    Flagship feature
+                </span>
+
+                <h1>
+                    Chat with a healthcare professional
+                </h1>
+
+                <p class="section-copy">
+                    Maternix makes expert support available in a way
+                    that feels safe, clear, and approachable.
+                </p>
+
+            </div>
+
+
+            <!-- Support Options -->
+
+            <div class="cards-grid support-grid">
+
+
+                <!-- Licensed Nurse -->
+
+                <article class="card support-card">
+
+                    <h2>
+                        Chat with a licensed nurse
+                    </h2>
+
+                    <p>
+                        Send a message and receive expert pregnancy
+                        or postpartum support from a qualified clinician.
+                    </p>
+
+                </article>
+
+
+                <!-- Phone Consultation -->
+
+                <article class="card support-card">
+
+                    <h3>
+                        Phone consultation
+                    </h3>
+
+                    <p>
+                        Book a live phone session with a registered
+                        midwife or nurse for personalized guidance.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="phoneConsultationButton">
+
+                        Book a Live Session
+
+                    </button>
+
+                </article>
+
+
+                <!-- Care Plan Review -->
+
+                <article class="card support-card">
+
+                    <h3>
+                        Care plan review
+                    </h3>
+
+                    <p>
+                        Get help understanding lab results, medication
+                        plans, and next steps for your pregnancy health.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="carePlanButton">
+
+                        Get Help
+
+                    </button>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- Emergency Notice -->
+
+            <div class="alert alert-warning">
+
+                Our team will respond within approximately 10 minutes
+                during service hours.
+
+                If you have severe bleeding, difficulty breathing,
+                seizures, or other emergency symptoms, please seek
+                immediate emergency medical care.
+
+            </div>
+
+
+            <!-- Inquiry Section -->
+
+            <div>
+
+                <h2>
+                    For Any Other Inquiries
+                </h2>
+
+                <p>
+                    Fill out the form below to request additional
+                    information or assistance.
+                </p>
+
+                <p class="alert alert-warning">
+                    Please provide as much detail as possible so we
+                    can assist you effectively.
+                </p>
+
+            </div>
+
+
+            <!-- Flash Messages -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="support-messages">
+
+                        {% for category, message in messages %}
+
+                            <div class="support-message support-message-{{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- Support Form -->
+
+            <form
+                id="supportForm"
+                class="support-form"
+                method="post"
+                action="{{ url_for('support.support') }}"
+            >
+
+
+                <!-- First Name -->
+
+                <div class="support-field">
+
+                    <label for="supportName">
+                        First name
+                    </label>
+
+                    <input
+                        id="supportName"
+                        name="firstName"
+                        type="text"
+                        required
+                        maxlength="50"
+                        autocomplete="given-name"
+                        placeholder="Enter your first name"
+                    >
+
+                </div>
+
+
+                <!-- Last Name -->
+
+                <div class="support-field">
+
+                    <label for="supportLastName">
+                        Last name
+                    </label>
+
+                    <input
+                        id="supportLastName"
+                        name="lastName"
+                        type="text"
+                        required
+                        maxlength="50"
+                        autocomplete="family-name"
+                        placeholder="Enter your last name"
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="support-field">
+
+                    <label for="supportEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        id="supportEmail"
+                        name="email"
+                        type="email"
+                        required
+                        maxlength="100"
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                    >
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="support-field">
+
+                    <label for="supportPhone">
+                        Phone number
+                    </label>
+
+                    <input
+                        id="supportPhone"
+                        name="phone"
+                        type="tel"
+                        minlength="11"
+                        maxlength="11"
+                        autocomplete="tel"
+                        required
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+
+                <!-- Subject -->
+
+                <div class="support-field">
+
+                    <label for="supportSubject">
+                        Subject
+                    </label>
+
+                    <select
+                        id="supportSubject"
+                        name="subject"
+                        required
+                    >
+
+                        <option value="">
+                            Select a subject
+                        </option>
+
+                        <option value="technical">
+                            Technical issue
+                        </option>
+
+                        <option value="phone_consultation">
+                            Phone consultation
+                        </option>
+
+                        <option value="care_plan_review">
+                            Care plan review
+                        </option>
+
+                        <option value="billing">
+                            Billing question
+                        </option>
+
+                        <option value="general">
+                            General inquiry
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div class="support-field">
+
+                    <label for="supportMessage">
+                        Tell us how we can help
+                    </label>
+
+                    <textarea
+                        id="supportMessage"
+                        name="message"
+                        required
+                        maxlength="5000"
+                        placeholder="Share the details of your request"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                   class="btn btn-primary"
+                    type="submit"
+                >
+
+                    Submit Inquiry
+
+                </button>
+
+
+            </form>
+
         </div>
-        <form class="support-form" method="get" action="support-action.html">
-          <div class="support-field">
-            <label for="supportName">First name</label>
-            <input id="supportName" name="firstname" type="text" required placeholder="Enter your first name">
-          </div>
-          <div class="support-field">
-            <label for="supportLastName">Last name</label>
-            <input id="supportLastName" name="lastname" type="text" required placeholder="Enter your last name">
-          </div>
-          <div class="support-field">
-            <label for="supportEmail">Email address</label>
-            <input id="supportEmail" name="email" type="email" required placeholder="Enter your email address">
-          </div>
-          <div class="support-field">
-            <label for="supportPhone">Phone number</label>
-            <input id="supportPhone" name="phone" type="tel" required placeholder="Enter your phone number">
-          </div>
-          <div class="support-field">
-            <label for="supportReason">Subject</label>
-            <select id="supportReason" name="reason" required>
-              <option value="">Select a subject</option>
-              <option value="technical">Technical issue</option>
-              <option value="billing">Billing question</option>
-              <option value="general">General inquiry</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="support-field">
-            <label for="supportMessage">Tell us how we can help</label>
-            <textarea id="supportMessage" name="message" required placeholder="Share the details of your request"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Submit Inquiry</button>
-        </form>
-      </div>
+
     </section>
-    {% endblock %}
-  </main>
-</body>
-</html>
+
+</main>
+
+
+<script>
+
+    const supportForm =
+        document.getElementById("supportForm");
+
+    const supportName =
+        document.getElementById("supportName");
+
+    const supportSubject =
+        document.getElementById("supportSubject");
+
+    const phoneConsultationButton =
+        document.getElementById("phoneConsultationButton");
+
+    const carePlanButton =
+        document.getElementById("carePlanButton");
+
+
+    phoneConsultationButton.addEventListener("click", () => {
+
+        supportSubject.value = "phone_consultation";
+
+        supportForm.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        supportName.focus();
+
+    });
+
+
+    carePlanButton.addEventListener("click", () => {
+
+        supportSubject.value = "care_plan_review";
+
+        supportForm.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        supportName.focus();
+
+    });
+
+</script>
+
+{% endblock %}

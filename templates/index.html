@@ -14,11 +14,11 @@
             <p>📅 Antenatal appointment scheduling and reminders</p>
             <p>💊 Medication and prenatal vitamin reminders</p>
             <p>👶 Week-by-week baby development updates</p>
-            <p>❤️ Personalized health tips based on your pregnancy stage</p>
+            <p>❤️ Post abortion care and support</p>
             <p>🥗 Nutrition and healthy lifestyle guidance</p>
             <p>🏃 Safe pregnancy exercise recommendations</p>
             <p>📝 Daily health journal (symptoms, mood, sleep, hydration, weight, and notes)</p>
-            <p>👣 Baby kick counter and movement tracker</p>
+            <p>👣 Menstrual cycle, ovulation tracking and family planning</p>
             <p>⏱️ Contraction timer for labour preparation</p>
             <p>🎒 Hospital bag and delivery preparation checklist</p>
             <p>🚨 Education on pregnancy warning signs and when to seek urgent medical care</p>
@@ -32,7 +32,7 @@
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#library">Browse Articles</a>
-            <a class="btn btn-secondary btn-lg" href="support.html">Contact Support</a>
+            <a class="btn btn-secondary btn-lg" href="{{ url_for('support.support') }}">Contact Support</a>
           </div>
         </div>
         <div class="hero-card">
@@ -103,16 +103,16 @@
     <section class="cta-section">
       <div class="container cta-card">
         <h3>Your care should feel clear, warm, and supported.</h3>
-        <p class="section-copy">Maternix uses AI as an assistant, while licensed healthcare professionals provide the personalized advice that matters most.</p>
-        <a class="btn btn-primary btn-lg" href="{{ url_for('static', filename='support.html') }}">Start Your Journey</a>
+        <p class="section-copy">Maternix uses licensed healthcare professionals to provide the personalized advice that matters most.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('support.support') }}">Start Your Journey</a>
       </div>
     </section>
 
     <section class="cta-section">
       <div class="container cta-card">
         <h3>Your care should feel clear, warm, and supported.</h3>
-        <p class="section-copy">Maternix uses AI as an assistant, while licensed healthcare professionals provide the personalized advice that matters most.</p>
-        <a class="btn btn-primary btn-lg" href="{{ url_for('static', filename='support.html') }}">Start Your Journey</a>
+        <p class="section-copy">Maternix uses licensed healthcare professionals to provide the personalized advice that matters most.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('support.support') }}">Start Your Journey</a>
       </div>
     </section>
   </main>

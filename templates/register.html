@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register | Maternix | Pregnancy and Postpartum Support
+{% endblock %}
+
+{% block content %}
+<section class="auth-page auth-page-register">
+    <div class="container">
+        <div class="auth-card auth-card-register">
+            <div class="auth-header">
+                <div class="auth-icon" aria-hidden="true">✦</div>
+                <h2>Create Your Account</h2>
+                <p>Register to begin your Maternix journey.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('register.register') }}" method="POST" class="auth-form auth-form-register">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" class="form-control" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input id="first_name" type="text" name="first_name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input id="last_name" type="text" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input id="phone_number" type="text" name="phone_number" class="form-control" placeholder="08000000000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input id="date_of_birth" type="date" name="date_of_birth" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="state_of_origin">State of Origin</label>
+                    <select name="state_of_origin" id="state_of_origin" class="form-control" required>
+                        <option value="">Select State</option>
+                        {% for state in states_and_lgas %}
+                            <option value="{{ state }}">{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="local_government_of_origin">Local Government of Origin</label>
+                    <select name="local_government_of_origin" id="local_government_of_origin" class="form-control" required disabled>
+                        <option value="">Select Local Government Area</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="residential_address">Residential Address</label>
+                    <input id="residential_address" type="text" name="residential_address" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Competition Categories</label>
+                    <div class="competition-categories">
+                        <div class="category-option">
+                            <input type="checkbox" name="competition_category" value="Deadlift Challenge" id="deadlift">
+                            <label for="deadlift">Deadlift Challenge</label>
+                        </div>
+
+                        <div class="category-option">
+                            <input type="checkbox" name="competition_category" value="Squat Challenge" id="squat">
+                            <label for="squat">Squat Challenge</label>
+                        </div>
+
+                        <div class="category-option">
+                            <input type="checkbox" name="competition_category" value="Bench Press Challenge" id="bench">
+                            <label for="bench">Bench Press Challenge</label>
+                        </div>
+
+                        <div class="category-option">
+                            <input type="checkbox" name="competition_category" value="Car Pull" id="carpull">
+                            <label for="carpull">Car Pull</label>
+                        </div>
+
+                        <div class="category-option">
+                            <input type="checkbox" name="competition_category" value="Tire Flip" id="tireflip">
+                            <label for="tireflip">Tire Flip</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_contact_name">Emergency Contact Name</label>
+                    <input id="emergency_contact_name" type="text" name="emergency_contact_name" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_contact_phone">Emergency Contact Phone</label>
+                    <input id="emergency_contact_phone" type="text" name="emergency_contact_phone" class="form-control" placeholder="08012345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input id="confirm_password" type="password" name="confirm_password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Register
+                </button>
+            </form>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login.login') }}">Login</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    const lgasByState = {{ states_and_lgas|tojson|safe }};
+    const stateSelect = document.getElementById('state_of_origin');
+    const lgaSelect = document.getElementById('local_government_of_origin');
+
+    if (stateSelect && lgaSelect) {
+        stateSelect.addEventListener('change', function () {
+            const selectedState = this.value;
+            lgaSelect.innerHTML = '<option value="">Select Local Government Area</option>';
+
+            if (!selectedState) {
+                lgaSelect.disabled = true;
+                return;
+            }
+
+            const lgas = lgasByState[selectedState] || [];
+            lgas.forEach(function (lga) {
+                const option = document.createElement('option');
+                option.value = lga;
+                option.textContent = lga;
+                lgaSelect.appendChild(option);
+            });
+
+            lgaSelect.disabled = false;
+        });
+    }
+</script>
+{% endblock %}

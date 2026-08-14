@@ -15,6 +15,8 @@ users_collection = db["users"]
 
 plans_collection = db["plans"]
 
+inquiries_collection = db["inquiries"]
+
 users_collection.create_index("username", unique=True)
 users_collection.create_index("email", unique=True)
 users_collection.create_index("phone_number", unique=True)

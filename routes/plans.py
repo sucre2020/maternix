@@ -1,25 +1,29 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for, session
+import uuid
 
 plans_bp = Blueprint("plans", __name__)
 
 PLAN_TYPES = [
-    {
-        "name": "Weekly",
-        "price": "₦1,000",
+    {   
+        "plan_id": "2_weeks",
+        "name": "2 Weeks",
+        "amount": "₦2,000",
         "badge": "Best for short-term support",
-        "features": ["Includes all Maternix services for 1 week", "WhatsApp support", "Phone consultations"],
+        "features": ["Includes all Maternix services for 2 weeks", "WhatsApp support", "Phone consultations", "Ride to your antenatal appointment"],
     },
     {
+        "plan_id": "4_weeks",
         "name": "4 Weeks",
-        "price": "₦3,000",
+        "amount": "₦3,500",
         "badge": "Popular for early pregnancy",
-        "features": ["Includes all Maternix services for 4 weeks", "WhatsApp support", "Phone consultations"],
+        "features": ["Includes all Maternix services for 4 weeks", "WhatsApp support", "Phone consultations", "Ride to your antenatal appointment"],
     },
     {
+        "plan_id": "8_weeks",
         "name": "8 Weeks",
-        "price": "₦5,000",
+        "amount": "₦6,500",
         "badge": "Popular for early - mid pregnancy",
-        "features": ["Includes all Maternix services for 8 weeks", "WhatsApp support", "Phone consultations"],
+        "features": ["Includes all Maternix services for 8 weeks", "WhatsApp support", "Phone consultations", "Ride to your antenatal appointment"],
     },
 ]
 
@@ -49,11 +53,13 @@ def plans():
             flash("Selected plan type is not valid.", "danger")
             return redirect(url_for("plans.plans"))
 
-        total_price = quantity * int(selected_plan["price"].replace("₦", "").replace(",", ""))
+        total_price = quantity * int(selected_plan["amount"].replace("₦", "").replace(",", ""))
 
         session["plan"] = {
             "firstName": request.form.get("firstName", "").strip(),
             "lastName": request.form.get("lastName", "").strip(),
+            "session_id": str(uuid.uuid4()),
+            "plan_id": selected_plan["plan_id"],
             "email": request.form.get("email", "").strip(),
             "phone": request.form.get("phone", "").strip(),
             "plan_type": plan_type,

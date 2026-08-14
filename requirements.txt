@@ -8,3 +8,5 @@ flask_bcrypt
 jwt
 requests
 flask-cors
+email-validator
+Flask-Limiter

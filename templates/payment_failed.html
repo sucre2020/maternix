@@ -5,56 +5,47 @@ Payment Failed | Maternix | Pregnancy and Postpartum Support
 {% endblock %}
 
 {% block content %}
-<section>
-    <div>
-        <div>
+<section class="payment-failure-page">
+    <div class="container">
+        <div class="failure-card">
+            <div class="failure-header">
+                <div class="failure-icon" aria-hidden="true">!</div>
+                <h1>Payment Failed</h1>
+                <p>
+                    Unfortunately, we could not confirm your payment. This may have happened because the payment was cancelled,
+                    interrupted, or was not successfully completed.
+                </p>
+            </div>
 
-            <div>
-                <div>
+            <div class="failure-body">
+                <div class="failure-panel">
+                    <h5>Possible Reasons</h5>
+                    <ul>
+                        <li>You cancelled the payment.</li>
+                        <li>Your internet connection was interrupted.</li>
+                        <li>Your bank declined the transaction.</li>
+                        <li>The payment session expired.</li>
+                    </ul>
+                </div>
 
-                    <div>
-                        <i class=""></i>
-                    </div>
-
-                    <h2>
-                        Payment Failed
-                    </h2>
-
+                <div class="failure-panel">
                     <p>
-                        Unfortunately, we could not confirm your payment.
-                        This may have happened because the payment was cancelled,
-                        interrupted, or was not successfully completed.
-                    </p>
-
-                    <div>
-                        <h5>Possible Reasons</h5>
-
-                        <ul>
-                            <li>You cancelled the payment.</li>
-                            <li>Your internet connection was interrupted.</li>
-                            <li>Your bank declined the transaction.</li>
-                            <li>The payment session expired.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-
-                       <p>
                         We couldn't complete payment for your
                         <strong>{{ session.plans.plan_type }}</strong>
                         plan(s). Please try again.
-                        </p>
+                    </p>
 
-                        <a href="{{ url_for('index.index') }}">
-                            Return to Home
+                    <div class="failure-actions">
+                        <a class="btn btn-primary" href="{{ url_for('plans.plans') }}">
+                            Try Again
                         </a>
-
+                        <a class="btn btn-secondary" href="{{ url_for('index.index') }}">
+                            Return Home
+                        </a>
                     </div>
-
                 </div>
             </div>
-
         </div>
     </div>
 </section>
-{% endblock %}   
+{% endblock %}
