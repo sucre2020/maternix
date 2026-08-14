@@ -304,6 +304,43 @@
 
                 </div>
 
+                <div
+                  id="consultationFields"
+                  class="consultation-fields" hidden>
+                    <div class="support-field">
+                        <label for="consultationDate">
+                            Preferred date
+                        </label>
+
+                        <input
+                            id="consultationDate"
+                            name="consultationDate"
+                            type="date"
+                            required
+                        >
+                    </div>
+                    <div class="support-field">
+                        <label for="consultationTime">
+                            Preferred time
+                        </label>
+
+                        <input
+                            id="consultationTime"
+                            name="consultationTime"
+                            type="time"
+                            required
+                        >
+                    </div>
+                    <div class="support-field">
+                      <label for="consultationNotes">What would you like to discuss during the consultation?</label>
+                      <textarea
+                          id="consultationNotes"
+                          name="consultationNotes"
+                          maxlength="2000"
+                          placeholder="Briefly tell us what you would like to discuss during the consultation"
+                      ></textarea>
+                    </div>
+                </div>
 
                 <!-- Message -->
 
@@ -356,6 +393,18 @@
     const supportSubject =
         document.getElementById("supportSubject");
 
+    const consultationFields =
+        document.getElementById("consultationFields");
+
+    const consultationDate =
+        document.getElementById("consultationDate");
+
+    const consultationTime =
+        document.getElementById("consultationTime");
+
+    const consultationNotes =
+        document.getElementById("consultationNotes");
+
     const phoneConsultationButton =
         document.getElementById("phoneConsultationButton");
 
@@ -363,9 +412,40 @@
         document.getElementById("carePlanButton");
 
 
+    function updateConsultationFields() {
+
+        if (supportSubject.value === "phone_consultation") {
+
+            consultationFields.hidden = false;
+
+            consultationDate.required = true;
+            consultationTime.required = true;
+            consultationNotes.required = true;
+
+        } else {
+
+            consultationFields.hidden = true;
+
+            consultationDate.required = false;
+            consultationTime.required = false;
+            consultationNotes.required = false;
+
+        }
+
+    }
+
+
+    supportSubject.addEventListener(
+        "change",
+        updateConsultationFields
+    );
+
+
     phoneConsultationButton.addEventListener("click", () => {
 
         supportSubject.value = "phone_consultation";
+
+        updateConsultationFields();
 
         supportForm.scrollIntoView({
             behavior: "smooth",
@@ -380,6 +460,8 @@
     carePlanButton.addEventListener("click", () => {
 
         supportSubject.value = "care_plan_review";
+
+        updateConsultationFields();
 
         supportForm.scrollIntoView({
             behavior: "smooth",

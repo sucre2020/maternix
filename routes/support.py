@@ -94,6 +94,20 @@ def support():
         5000
     )
 
+    consultationDate = clean_text(
+        request.form.get("consultationDate", ""),
+        10
+    )
+
+    consultationTime = clean_text(
+        request.form.get("consultationTime", ""),
+        10
+    )
+
+    consultationNotes = clean_text(
+        request.form.get("consultationNotes", ""),
+        2000
+    )
 
     # --------------------------------------------------
     # Required field validation
@@ -211,7 +225,10 @@ def support():
         "phone": phone,
         "subject": subject,
         "message": message,
-        "timestamp": datetime.now(timezone.utc)
+        "timestamp": datetime.now(timezone.utc),
+        "consultationDate": consultationDate,
+        "consultationTime": consultationTime,
+        "consultationNotes": consultationNotes
     }
 
 
@@ -240,11 +257,21 @@ def support():
     # Successful submission
     # --------------------------------------------------
 
-    flash(
-        "Your message has been sent successfully.",
-        "success"
+    # flash(
+    #     "Your message has been sent successfully.",
+    #     "success"
+    # )
+
+    return render_template(
+        "supportmgs_submit_success.html",
+        first_name=first_name,
+        last_name=last_name,
+        email=email,
+        phone=phone,
+        subject=subject,
+        message=message
     )
 
-    return redirect(
-        url_for("support.support")
-    )
+    # return redirect(
+    #     url_for("support.support")
+    # )
