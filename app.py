@@ -9,6 +9,7 @@ from routes.planpayment import planpayment_bp
 from routes.login import login_bp
 from routes.register import register_bp
 from routes.whatsapp import whatsapp_bp
+from routes.blog import blog_bp
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY')
@@ -25,5 +26,6 @@ app.register_blueprint(planpayment_bp)
 app.register_blueprint(login_bp)
 app.register_blueprint(register_bp)
 app.register_blueprint(whatsapp_bp)
+app.register_blueprint(blog_bp)
 if __name__ == '__main__':
     app.run(debug=True)
