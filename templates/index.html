@@ -2,73 +2,26 @@
 {% block title %}Maternix | Pregnancy and Postpartum Support{% endblock %}
 {% block content %}
 <main>
-    <section class="hero-section" id="top">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge badge-soft">Trusted pregnancy support</span>
-          <h1>Pregnant? Let Maternix guide you every step of the way.</h1>
-          <p class="hero-copy">Maternix combines smart digital tools with access to licensed nurses and midwives to help you feel confident through pregnancy, birth, postpartum recovery, and your baby’s early years.</p>
-          <div class="hero-features">
-            <p>🤰 Personalized pregnancy journey tracking</p>
-            <p>🌱 Trying-to-conceive guidance and educational resources</p>
-            <p>📅 Antenatal appointment scheduling and reminders</p>
-            <p>💊 Medication and prenatal vitamin reminders</p>
-            <p>👶 Week-by-week baby development updates</p>
-            <p>❤️ Post abortion care and support</p>
-            <p>🥗 Nutrition and healthy lifestyle guidance</p>
-            <p>🏃 Safe pregnancy exercise recommendations</p>
-            <p>📝 Daily health journal (symptoms, mood, sleep, hydration, weight, and notes)</p>
-            <p>👣 Menstrual cycle, ovulation tracking and family planning</p>
-            <p>⏱️ Contraction timer for labour preparation</p>
-            <p>🎒 Hospital bag and delivery preparation checklist</p>
-            <p>🚨 Education on pregnancy warning signs and when to seek urgent medical care</p>
-            <p>🤱 Breastfeeding education and support resources</p>
-            <p>🩺 Postpartum recovery guidance</p>
-            <p>💉 Baby vaccination schedule and reminders</p>
-            <p>📈 Baby growth and developmental milestone tracking</p>
-            <p>💬 Direct WhatsApp support from licensed healthcare professionals during service hours</p>
-            <p>📞 Phone consultations with licensed healthcare professionals</p>
-            <p>🔔 Smart reminders for appointments, medications, and important milestones</p>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#library">Browse Articles</a>
-            <a class="btn btn-secondary btn-lg" href="{{ url_for('support.support') }}">Chat with a Healthcare Professional</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="hero-card-inner">
-            <h2>What brings you to Maternix today?</h2>
-            <div class="hero-image-wrapper">
-              <img class="hero-image" src="{{ url_for('static', filename='images/hero-1.webp') }}" alt="Maternix hero image">
-            </div>
-            <div class="hero-options">
-              <div class="option-card">
-                <h3>I’m Pregnant</h3>
-                <p>Receive week-by-week guidance, reminders, and support from a trusted clinical team.</p>
-              </div>
-              <div class="option-card">
-                <h3>I’m Trying to Conceive</h3>
-                <p>Explore fertility tips, lifestyle guidance, and how to prepare for the next step.</p>
-              </div>
-              <div class="option-card">
-                <h3>I’ve Just Had My Baby</h3>
-                <p>Get postpartum support, recovery check-ins, and newborn care advice.</p>
-              </div>
-              <div class="option-card">
-                <h3>I’m Supporting My Partner</h3>
-                <p>Access practical tools and reassurance for your partner’s pregnancy or recovery journey.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="library-section" id="library">
+  <section class="hero-section" id="top">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge badge-soft">Trusted pregnancy support</span>
+        <h1>A healthier pregnancy. A safer birth. A more confident motherhood</h1>
+        <p class="hero-copy">Motherhood is a journey, and you don't have to take it alone. From pregnancy to childbirth and your baby's early years, Maternix provides trusted guidance, care, and personalized support from qualified nurses and midwives every step of the way</p>
+      </div>
+      <div class="hero-actions hero-actions-right" aria-label="Pregnancy support actions">
+        <a class="btn btn-primary btn-lg" href="#library">Browse Articles</a>
+        <a class="btn btn-secondary btn-lg" href="{{ url_for('support.support') }}">Chat with a Nurse/Midwife</a>
+      </div>
+    </div>
+  </section>
+
+   <section class="library-section" id="library">
       <div class="container">
         <div class="section-heading text-center">
           <span class="badge badge-soft">Pregnancy Library</span>
-          <h3>Explore trusted pregnancy and maternal health resources</h3>
+          <h2>Explore trusted pregnancy and maternal health resources</h2>
           <p class="section-copy">Search articles by title, category, stage, or keyword. Read summaries in the modal and save favorites for later.</p>
         </div>
 
@@ -100,13 +53,68 @@
       </div>
     </section>
 
-    <!-- <section class="cta-section">
-      <div class="container cta-card">
-        <h3>Your care should feel clear, warm, and supported.</h3>
-        <p class="section-copy">Maternix uses licensed healthcare professionals to provide the personalized advice that matters most.</p>
-        <a class="btn btn-primary btn-lg" href="{{ url_for('support.support') }}">Start Your Journey</a>
+
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-soft">Trusted pregnancy support</span>
+          <h3>Pregnant? Let Maternix guide you every step of the way.</h3>
+          <p class="hero-copy">Maternix combines smart digital tools with access to licensed nurses and midwives to help you feel confident through pregnancy, birth, postpartum recovery, and your baby’s early years.</p>
+          <div class="hero-features">
+            <p>🤰 Personalized pregnancy journey tracking</p>
+            <p>🌱 Trying-to-conceive guidance and educational resources</p>
+            <p>📅 Antenatal appointment scheduling and reminders</p>
+            <p>💊 Medication and prenatal vitamin reminders</p>
+            <p>👶 Week-by-week baby development updates</p>
+            <p>❤️ Post abortion care and support</p>
+            <p>🥗 Nutrition and healthy lifestyle guidance</p>
+            <p>🏃 Safe pregnancy exercise recommendations</p>
+            <p>📝 Daily health journal (symptoms, mood, sleep, hydration, weight, and notes)</p>
+            <p>👣 Menstrual cycle, ovulation tracking and family planning</p>
+            <p>⏱️ Contraction timer for labour preparation</p>
+            <p>🎒 Hospital bag and delivery preparation checklist</p>
+            <p>🚨 Education on pregnancy warning signs and when to seek urgent medical care</p>
+            <p>🤱 Breastfeeding education and support resources</p>
+            <p>🩺 Postpartum recovery guidance</p>
+            <p>💉 Baby vaccination schedule and reminders</p>
+            <p>📈 Baby growth and developmental milestone tracking</p>
+            <p>💬 Direct WhatsApp support from licensed healthcare professionals during service hours</p>
+            <p>📞 Phone consultations with licensed healthcare professionals</p>
+            <p>🔔 Smart reminders for appointments, medications, and important milestones</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#library">Browse Articles</a>
+            <a class="btn btn-secondary btn-lg" href="{{ url_for('support.support') }}">Chat with a Healthcare Professional</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <h3>What brings you to Maternix today?</h3>
+            <div class="hero-image-wrapper">
+              <img class="hero-image" src="{{ url_for('static', filename='images/hero-1.webp') }}" alt="Maternix hero image">
+            </div>
+            <div class="hero-options">
+              <div class="option-card">
+                <h3>I’m Pregnant</h3>
+                <p>Receive week-by-week guidance, reminders, and support from a trusted clinical team.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’m Trying to Conceive</h3>
+                <p>Explore fertility tips, lifestyle guidance, and how to prepare for the next step.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’ve Just Had My Baby</h3>
+                <p>Get postpartum support, recovery check-ins, and newborn care advice.</p>
+              </div>
+              <div class="option-card">
+                <h3>I’m Supporting My Partner</h3>
+                <p>Access practical tools and reassurance for your partner’s pregnancy or recovery journey.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </section> -->
+    </section>
 
     <section class="cta-section">
       <div class="container cta-card">
